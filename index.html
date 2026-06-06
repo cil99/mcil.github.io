@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ma. Cecilia "Cil" Peji — Portfolio</title>
+<meta name="description" content="Licensed Criminologist, Youth Advocate, and Digital Creator based in Indang, Cavite.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C9A84C; --gold-light: #F0D080;
+    --dark: #0e0d0b; --dark2: #1a1813; --dark3: #252219;
+    --muted: #7a7060; --cream: #f5f0e8; --text: #e8e0d0;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 40px; background: rgba(14,13,11,0.88);
+    backdrop-filter: blur(12px); border-bottom: 0.5px solid rgba(201,168,76,0.2);
+    transition: padding 0.3s;
+  }
+  nav.scrolled { padding: 12px 40px; }
+  .nav-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); letter-spacing: 1px; text-decoration: none; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; letter-spacing: 0.5px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 1.5px; background: var(--gold); display: block; }
+
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 40px 80px; position: relative; overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 72% 50%, rgba(201,168,76,0.07) 0%, transparent 70%); pointer-events: none; }
+  .hero-lines { position: absolute; inset: 0; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(201,168,76,0.04) 40px); pointer-events: none; }
+  .hero-content { position: relative; max-width: 700px; }
+  .hero-tag { display: inline-block; border: 0.5px solid var(--gold); color: var(--gold); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 5px 14px; border-radius: 2px; margin-bottom: 28px; animation: fadeUp 0.8s ease both; }
+  .hero-name { font-family: 'Playfair Display', serif; font-size: clamp(52px, 8vw, 92px); line-height: 1.0; color: var(--cream); margin-bottom: 8px; animation: fadeUp 0.8s 0.1s ease both; }
+  .hero-name em { color: var(--gold); font-style: italic; }
+  .hero-title { font-size: 13px; color: var(--muted); letter-spacing: 2px; margin-bottom: 28px; text-transform: uppercase; animation: fadeUp 0.8s 0.2s ease both; }
+  .hero-desc { font-size: 16px; line-height: 1.85; color: rgba(232,224,208,0.75); max-width: 520px; margin-bottom: 44px; animation: fadeUp 0.8s 0.3s ease both; }
+  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; animation: fadeUp 0.8s 0.4s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  .btn { padding: 13px 30px; font-size: 13px; letter-spacing: 0.5px; font-family: 'DM Sans', sans-serif; border-radius: 2px; cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block; }
+  .btn-gold { background: var(--gold); color: var(--dark); border: none; font-weight: 500; }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--gold); border: 1px solid var(--gold); }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); transform: translateY(-1px); }
+
+  section { padding: 90px 40px; }
+  .section-label { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 46px); color: var(--cream); margin-bottom: 52px; line-height: 1.2; }
+
+  .about { background: var(--dark2); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text { font-size: 15px; line-height: 1.95; color: rgba(232,224,208,0.8); }
+  .about-text p { margin-bottom: 18px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .highlight-box { background: var(--dark3); border: 0.5px solid rgba(201,168,76,0.25); border-left: 3px solid var(--gold); padding: 30px; border-radius: 0 8px 8px 0; }
+  .highlight-box h3 { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold); margin-bottom: 18px; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: rgba(201,168,76,0.1); border: 0.5px solid rgba(201,168,76,0.3); color: var(--gold-light); font-size: 12px; padding: 5px 12px; border-radius: 2px; }
+
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px; }
+  .skill-card { background: var(--dark2); border: 0.5px solid rgba(201,168,76,0.12); padding: 26px; border-radius: 10px; transition: border-color 0.25s, transform 0.25s; }
+  .skill-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .skill-icon { font-size: 30px; margin-bottom: 14px; }
+  .skill-name { font-weight: 500; font-size: 15px; color: var(--cream); margin-bottom: 8px; }
+  .skill-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  .exp { background: var(--dark2); }
+  .exp-item { display: grid; grid-template-columns: 160px 1fr; gap: 40px; padding: 34px 0; border-bottom: 0.5px solid rgba(201,168,76,0.1); }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-year { font-size: 13px; color: var(--gold); padding-top: 4px; line-height: 1.6; }
+  .exp-role { font-weight: 500; font-size: 16px; color: var(--cream); margin-bottom: 4px; }
+  .exp-org { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .exp-desc { font-size: 14px; color: rgba(232,224,208,0.7); line-height: 1.85; }
+
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .project-card { background: var(--dark2); border: 0.5px solid rgba(201,168,76,0.12); border-radius: 12px; padding: 30px; transition: all 0.25s; position: relative; overflow: hidden; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), transparent); opacity: 0; transition: opacity 0.3s; }
+  .project-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-4px); }
+  .project-card:hover::before { opacity: 1; }
+  .project-tag { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  .project-title { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--cream); margin-bottom: 12px; }
+  .project-desc { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+  .contact { background: var(--dark2); text-align: center; }
+  .contact-inner { max-width: 560px; margin: 0 auto; }
+  .contact-email { font-family: 'Playfair Display', serif; font-size: clamp(20px, 3vw, 30px); color: var(--gold); margin: 28px 0; text-decoration: none; display: block; transition: color 0.2s; }
+  .contact-email:hover { color: var(--gold-light); }
+  .contact-sub { font-size: 15px; color: rgba(232,224,208,0.65); line-height: 1.8; }
+  .social-row { display: flex; justify-content: center; gap: 16px; margin-top: 28px; flex-wrap: wrap; }
+  .social-pill { border: 0.5px solid rgba(201,168,76,0.3); color: var(--muted); font-size: 13px; padding: 9px 20px; border-radius: 20px; text-decoration: none; transition: all 0.2s; }
+  .social-pill:hover { border-color: var(--gold); color: var(--gold); }
+
+  footer { padding: 28px 40px; border-top: 0.5px solid rgba(201,168,76,0.1); text-align: center; font-size: 12px; color: var(--muted); letter-spacing: 0.5px; }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 640px) {
+    nav { padding: 14px 20px; }
+    .hamburger { display: flex; }
+    .nav-links { display: none; position: fixed; top: 56px; left: 0; right: 0; background: var(--dark2); flex-direction: column; gap: 0; padding: 0; border-bottom: 0.5px solid rgba(201,168,76,0.15); }
+    .nav-links.open { display: flex; }
+    .nav-links li { border-bottom: 0.5px solid rgba(201,168,76,0.08); }
+    .nav-links a { display: block; padding: 16px 24px; font-size: 15px; }
+    .hero { padding: 100px 20px 60px; }
+    section { padding: 60px 20px; }
+    .about-grid { grid-template-columns: 1fr; gap: 32px; }
+    .exp-item { grid-template-columns: 1fr; gap: 6px; }
+    footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a class="nav-logo" href="#home">CP</a>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Criminologist · Gov't Liaison · Creator</div>
+    <h1 class="hero-name">Ma. Cecilia<br><em>"Cil"</em> Peji</h1>
+    <p class="hero-title">Licensed Criminologist · Youth Advocate · Digital Creator</p>
+    <p class="hero-desc">Based in Indang, Cavite — I bridge governance, community, and creativity. From leading youth programs under the Sangguniang Kabataan to building Twin P House, a children's publishing brand, I turn ideas into impact.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#contact">Get in Touch</a>
+      <a class="btn btn-outline" href="#projects">See My Work</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <p class="section-label reveal">About</p>
+  <h2 class="section-title reveal">A little about me</h2>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>I'm a Licensed Criminologist and BS Criminology graduate from Cavite State University – Indang Campus. I'm passionate about community service, good governance, and using creativity as a tool for social impact.</p>
+      <p>Currently, I'm deeply involved in the Sangguniang Kabataan of Barangay Mahabang Kahoy Cerca — organizing events like the MKC Food Bazaar 2026 and leading youth initiatives that matter to real people.</p>
+      <p>When I'm not doing government or community work, I'm building Twin P House — a children's book and digital product brand — and running trails around Indang to stay grounded.</p>
+    </div>
+    <div class="highlight-box reveal">
+      <h3>What I bring to the table</h3>
+      <div class="tag-list">
+        <span class="tag">Community Organizing</span>
+        <span class="tag">SK Governance</span>
+        <span class="tag">Event Management</span>
+        <span class="tag">Document Drafting</span>
+        <span class="tag">Graphic Design</span>
+        <span class="tag">Canva · Photoshop</span>
+        <span class="tag">Children's Publishing</span>
+        <span class="tag">Digital Products</span>
+        <span class="tag">Criminology</span>
+        <span class="tag">Administrative Work</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <p class="section-label reveal">Skills</p>
+  <h2 class="section-title reveal">What I do well</h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="skill-icon">⚖️</div><div class="skill-name">Criminology & Law</div><div class="skill-desc">Licensed Criminologist with knowledge in criminal justice, forensics, and public safety systems.</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏛️</div><div class="skill-name">Youth Governance</div><div class="skill-desc">Active SK work: budgeting, project proposals, events, contracts, and youth program management.</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🎨</div><div class="skill-name">Graphic Design</div><div class="skill-desc">Canva, Photoshop, Lightroom — from social media graphics to event materials and brand identity.</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📚</div><div class="skill-name">Digital Publishing</div><div class="skill-desc">Twin P House — children's books and digital printables with values-based, Bible-verse themes.</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">📋</div><div class="skill-name">Admin & Documentation</div><div class="skill-desc">Encoding, filing, correspondence, and office management with printing & document expertise.</div></div>
+    <div class="skill-card reveal"><div class="skill-icon">🏃</div><div class="skill-name">Discipline & Fitness</div><div class="skill-desc">Consistent runner and walker — habits that carry over into everything else I do.</div></div>
+  </div>
+</section>
+
+<section class="exp" id="experience">
+  <p class="section-label reveal">Experience</p>
+  <h2 class="section-title reveal">Where I've made a difference</h2>
+  <div class="exp-list">
+    <div class="exp-item reveal">
+      <div class="exp-year">2024 – Present</div>
+      <div><div class="exp-role">SK Event Organizer & Document Specialist</div><div class="exp-org">Sangguniang Kabataan — Brgy. Mahabang Kahoy Cerca, Indang, Cavite</div><div class="exp-desc">Spearheaded the MKC Food Bazaar 2026 (8-night community event), drafted contracts for the MKC Basketball League, led project proposals for the Youth Computer Learning Center, and handled day-to-day SK operations and documentation.</div></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-year">2024</div>
+      <div><div class="exp-role">BS Criminology Graduate</div><div class="exp-org">Cavite State University – Indang Campus</div><div class="exp-desc">Completed thesis on employer satisfaction and graduate performance. Passed the Criminologist Licensure Examination. Participated in PNP Physical Agility Test at Camp Vicente Lim, PRO4A.</div></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-year">Ongoing</div>
+      <div><div class="exp-role">Founder — Twin P House</div><div class="exp-org">Personal Brand / Digital Publishing</div><div class="exp-desc">Building a children's book and printable digital product brand targeting ages 3–13 with values-based and Bible-verse themes. Handling design, publishing strategy, and online distribution.</div></div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-year">Family Business</div>
+      <div><div class="exp-role">Print & Encoding Support</div><div class="exp-org">Family Printing Business — Indang, Cavite</div><div class="exp-desc">Hands-on experience in document processing, printing operations, and client-facing administrative support.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <p class="section-label reveal">Projects</p>
+  <h2 class="section-title reveal">Things I've built</h2>
+  <div class="projects-grid">
+    <div class="project-card reveal"><div class="project-tag">Community · Event</div><div class="project-title">MKC Food Bazaar 2026</div><div class="project-desc">8-night community food bazaar along Sampa Guita St. — organized from scratch including program lineup, vendor coordination, and full event logistics for Brgy. MKC.</div></div>
+    <div class="project-card reveal"><div class="project-tag">SK · Infrastructure</div><div class="project-title">Youth Computer Learning Center</div><div class="project-desc">Proposed a 6×21-ft youth tech hub with 7 workstations, tempered glass facade, CCTV, and split-type AC. Full project proposal submitted to barangay leadership.</div></div>
+    <div class="project-card reveal"><div class="project-tag">Environment · Youth</div><div class="project-title">Plastic to Purpose Initiative</div><div class="project-desc">Led the "Plastic to Purpose" recycling project — full proposal including machinery, budget, eco-products (bricks, lumber, planters), and formal letters to DILG and Barangay Captain.</div></div>
+    <div class="project-card reveal"><div class="project-tag">Brand · Publishing</div><div class="project-title">Twin P House</div><div class="project-desc">A children's publishing brand built around values and Bible verses. Logo suite, storybook scripts, image generation prompts, and a publishing checklist — all in progress.</div></div>
+    <div class="project-card reveal"><div class="project-tag">Sports · SK</div><div class="project-title">MKC Basketball League 2026</div><div class="project-desc">Drafted the Contract of Service for 67-game tournament referees and table officials (BAP Region IV). Designed trophy stickers, phase posters, and social media content.</div></div>
+    <div class="project-card reveal"><div class="project-tag">Digital · Design</div><div class="project-title">Barangay Digital Hub</div><div class="project-desc">Built a barangay website using HTML/CSS/JS hosted via GitHub + Netlify. Researched SK computer room legal compliance and digital infrastructure options.</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <p class="section-label reveal">Contact</p>
+    <h2 class="section-title reveal">Let's work together</h2>
+    <p class="contact-sub reveal">Open to administrative, government, and creative opportunities.<br>Based in Indang, Cavite — available for local and remote work.</p>
+    <a class="contact-email reveal" href="mailto:ma.cecilia.peji.va@gmail.com">ma.cecilia.peji.va@gmail.com</a>
+    <div class="social-row reveal">
+      <a class="social-pill" href="https://www.facebook.com/Cilll18">Facebook</a>
+      <a class="social-pill" href="#">Twin P House — Coming Soon</a>
+      <a class="social-pill" href="#">More Links Soon 🇵🇭</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ma. Cecilia "Cil" Peji · All rights reserved · Built with ♡ in Indang, Cavite</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
